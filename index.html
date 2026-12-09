@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A responsive online fashion and e-commerce management system lab project." />
+  <title>Thread & Co. — Fashion Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="announcement">NEW SEASON, NEW STORIES — FREE DELIVERY ON ORDERS OVER ৳3,000</div>
+  <header class="site-header">
+    <a href="#home" class="brand" aria-label="Thread and Co home"><span class="brand-mark">T</span><span>thread<span class="brand-light">&co.</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home" class="nav-link active" data-view="shop">Shop</a>
+      <a href="#collections" class="nav-link" data-view="shop">Collections</a>
+      <a href="#about" class="nav-link" data-view="shop">Our story</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="searchToggle" aria-label="Show search">⌕</button>
+      <button class="icon-button cart-trigger" id="cartToggle" aria-label="Open shopping cart">♧<span class="cart-count" id="cartCount">0</span></button>
+      <button class="admin-trigger" id="adminToggle">Admin panel <span>↗</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="shopView" class="view active-view">
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">THE EVERYDAY EDIT · 2026</p>
+          <h1>Wear what<br><em>moves you.</em></h1>
+          <p class="hero-description">Thoughtful pieces. Effortless style. Discover the latest arrivals designed to make every day feel a little more you.</p>
+          <a href="#collections" class="primary-button">Explore collection <span>↗</span></a>
+          <div class="hero-note"><span class="note-line"></span><span>CURATED FOR YOUR EVERYDAY</span></div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-image"></div>
+          <div class="hero-stamp"><span>NEW</span><strong>SEASON<br>06 / 26</strong></div>
+          <div class="hero-caption">THE ART OF GETTING DRESSED — VOL. 06</div>
+        </div>
+      </section>
+
+      <section class="benefit-strip" aria-label="Store benefits">
+        <div><span class="benefit-icon">✳</span><span><strong>Thoughtful quality</strong><small>Made to be worn on repeat</small></span></div>
+        <div><span class="benefit-icon">↗</span><span><strong>Easy delivery</strong><small>Across Bangladesh</small></span></div>
+        <div><span class="benefit-icon">◇</span><span><strong>Easy exchange</strong><small>7-day exchange policy</small></span></div>
+      </section>
+
+      <section class="catalog section-wrap" id="collections">
+        <div class="section-heading">
+          <div><p class="eyebrow">FIND YOUR NEXT FAVOURITE</p><h2>Curated for <em>you.</em></h2></div>
+          <p class="section-side-note">A considered collection of pieces<br>for wherever the day takes you.</p>
+        </div>
+        <div class="catalog-controls">
+          <div class="category-tabs" id="categoryTabs">
+            <button class="category-tab selected" data-category="All">All pieces <span id="allCount">0</span></button>
+            <button class="category-tab" data-category="Women">Women</button>
+            <button class="category-tab" data-category="Men">Men</button>
+            <button class="category-tab" data-category="Accessories">Accessories</button>
+          </div>
+          <div class="catalog-tools">
+            <label class="search-box" id="searchBox"><span>⌕</span><input id="productSearch" type="search" placeholder="Search pieces..." /></label>
+            <select id="sortSelect" aria-label="Sort products"><option value="featured">Sort: Featured</option><option value="price-low">Price: Low to high</option><option value="price-high">Price: High to low</option><option value="name">Name: A to Z</option></select>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+        <div class="empty-state hidden" id="emptyProducts"><div>◇</div><h3>Nothing here just yet.</h3><p>Try another search or category.</p></div>
+      </section>
+      <section class="story-banner" id="about"><div class="story-photo"></div><div class="story-copy"><p class="eyebrow">LESS, BUT BETTER</p><h2>Style is personal.<br><em>Make it yours.</em></h2><p>We believe getting dressed should feel simple, expressive, and entirely your own. Find pieces that work hard, feel good, and stay with you.</p><a href="#collections" class="text-link">Discover the collection <span>→</span></a></div></section>
+    </section>
+
+    <section id="adminView" class="view admin-view">
+      <div class="admin-topbar"><div><p class="eyebrow">STORE MANAGEMENT</p><h1>Admin <em>dashboard.</em></h1><p class="muted">A clear view of your store, products, and customer orders.</p></div><button class="outline-button" id="backToStore">← Back to storefront</button></div>
+      <div class="admin-tabs" role="tablist"><button class="admin-tab active" data-panel="overview">Overview</button><button class="admin-tab" data-panel="products">Products <span id="adminProductCount">0</span></button><button class="admin-tab" data-panel="orders">Customer orders <span id="adminOrderCount">0</span></button></div>
+      <section class="admin-panel active" id="overviewPanel">
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-label">TOTAL REVENUE</span><div class="stat-value" id="totalRevenue">৳0</div><span class="stat-foot">From placed orders</span><span class="stat-icon">৳</span></article>
+          <article class="stat-card"><span class="stat-label">TOTAL ORDERS</span><div class="stat-value" id="totalOrders">0</div><span class="stat-foot">All customer orders</span><span class="stat-icon">▤</span></article>
+          <article class="stat-card"><span class="stat-label">PRODUCTS</span><div class="stat-value" id="totalProducts">0</div><span class="stat-foot">Active catalog items</span><span class="stat-icon">◇</span></article>
+          <article class="stat-card"><span class="stat-label">PENDING ORDERS</span><div class="stat-value" id="pendingOrders">0</div><span class="stat-foot">Needs your attention</span><span class="stat-icon">◷</span></article>
+        </div>
+        <div class="admin-content-grid"><article class="admin-card"><div class="card-heading"><div><p class="eyebrow">LATEST ACTIVITY</p><h3>Recent orders</h3></div><button class="text-link" data-open-panel="orders">View all →</button></div><div id="recentOrders" class="recent-orders"></div></article><article class="admin-card inventory-card"><div class="card-heading"><div><p class="eyebrow">YOUR CATALOG</p><h3>Inventory snapshot</h3></div></div><div id="inventorySnapshot" class="inventory-snapshot"></div><button class="secondary-button full-width" data-open-panel="products">Manage products →</button></article></div>
+      </section>
+      <section class="admin-panel" id="productsPanel">
+        <div class="panel-heading"><div><p class="eyebrow">CATALOG CONTROL</p><h2>Product management</h2><p class="muted">Add new pieces, update product details, or remove an item.</p></div><button class="primary-button" id="addProductBtn">＋ Add product</button></div>
+        <div class="table-card"><div class="table-toolbar"><strong>All products <span id="productsTableCount">0</span></strong><input id="adminProductSearch" type="search" placeholder="Search products..." /></div><div class="table-scroll"><table><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>PRICE</th><th>STOCK</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="productsTableBody"></tbody></table></div></div>
+      </section>
+      <section class="admin-panel" id="ordersPanel">
+        <div class="panel-heading"><div><p class="eyebrow">CUSTOMER ACTIVITY</p><h2>Customer orders</h2><p class="muted">Review each purchase and update its fulfilment status.</p></div><select id="orderFilter" class="filter-select"><option value="All">All orders</option><option value="Pending">Pending</option><option value="Processing">Processing</option><option value="Shipped">Shipped</option><option value="Delivered">Delivered</option><option value="Cancelled">Cancelled</option></select></div>
+        <div class="table-card"><div class="table-toolbar"><strong>Order list <span id="ordersTableCount">0</span></strong><span class="muted small">Newest orders first</span></div><div class="table-scroll"><table><thead><tr><th>ORDER ID</th><th>CUSTOMER</th><th>DATE</th><th>ITEMS</th><th>TOTAL</th><th>STATUS</th><th>UPDATE</th></tr></thead><tbody id="ordersTableBody"></tbody></table></div></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a href="#home" class="brand footer-brand"><span class="brand-mark">T</span><span>thread<span class="brand-light">&co.</span></span></a><p>Thoughtful fashion for everyday living.</p><span>© 2026 THREAD & CO. · WEB ENGINEERING LAB PROJECT</span></footer>
+
+  <div class="overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true"><div class="drawer-header"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your bag <span id="drawerCount">(0)</span></h2></div><button class="close-button" id="closeCart" aria-label="Close cart">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-empty" id="cartEmpty"><div>♧</div><h3>Your bag is waiting.</h3><p>Find something that feels like you.</p><button class="text-link" id="continueShopping">Continue shopping →</button></div><div class="cart-summary" id="cartSummary"><div class="summary-row"><span>Subtotal</span><strong id="cartSubtotal">৳0</strong></div><div class="summary-row muted"><span>Delivery</span><span>Calculated at checkout</span></div><button class="primary-button full-width" id="checkoutBtn">Continue to checkout <span>→</span></button><p class="secure-note">Secure checkout · Demo experience only</p></div></aside>
+
+  <div class="modal-backdrop" id="modalBackdrop"><section class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"><div class="modal-header"><div><p class="eyebrow">ALMOST YOURS</p><h2 id="checkoutTitle">Checkout</h2></div><button class="close-button" data-close-modal aria-label="Close checkout">×</button></div><form id="checkoutForm"><div class="form-grid"><label class="form-field span-2">Full name<input name="customerName" required minlength="2" placeholder="Your full name" /></label><label class="form-field">Email address<input name="email" type="email" required placeholder="you@example.com" /></label><label class="form-field">Phone number<input name="phone" type="tel" required pattern="[0-9+ -]{7,18}" placeholder="01XXXXXXXXX" /></label><label class="form-field span-2">Delivery address<textarea name="address" required rows="3" placeholder="House, road, area, city"></textarea></label><label class="form-field span-2">Payment method<select name="payment"><option>Cash on Delivery</option><option>Mobile Banking (demo)</option><option>Card (demo)</option></select></label></div><div class="checkout-total"><span>Order total</span><strong id="checkoutTotal">৳0</strong></div><button class="primary-button full-width" type="submit">Place demo order <span>→</span></button><p class="secure-note">No real payment will be collected in this lab demonstration.</p></form></section></div>
+
+  <div class="modal-backdrop" id="productModalBackdrop"><section class="modal product-modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle"><div class="modal-header"><div><p class="eyebrow">CATALOG CONTROL</p><h2 id="productModalTitle">Add product</h2></div><button class="close-button" data-close-product-modal aria-label="Close product form">×</button></div><form id="productForm"><input type="hidden" name="productId" /><div class="form-grid"><label class="form-field span-2">Product name<input name="name" required maxlength="70" placeholder="e.g. Everyday linen shirt" /></label><label class="form-field">Category<select name="category"><option>Women</option><option>Men</option><option>Accessories</option></select></label><label class="form-field">Price (৳)<input name="price" type="number" min="1" step="1" required placeholder="1850" /></label><label class="form-field">Stock quantity<input name="stock" type="number" min="0" step="1" required placeholder="12" /></label><label class="form-field">Badge<input name="badge" maxlength="20" placeholder="New arrival" /></label><label class="form-field span-2">Image URL<input name="image" type="url" placeholder="https://example.com/product.jpg" /></label><label class="form-field span-2">Description<textarea name="description" rows="3" maxlength="240" placeholder="A short product description..."></textarea></label></div><button class="primary-button full-width" type="submit">Save product <span>→</span></button></form></section></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
