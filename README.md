@@ -34,7 +34,7 @@ php artisan migrate --seed
 php artisan serve
 ```
 
-Then open http://127.0.0.1:8000.
+Then open http://127.0.0.1
 
 ### Demo logins
 
